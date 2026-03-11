@@ -1,20 +1,34 @@
 // https://gitlab.gnome.org/GNOME/gtk/-/blob/gtk-3-24/gtk/theme/Adwaita/_colors-public.scss
 $fg-color: #{"@theme_fg_color"};
 $bg-color: #{"@theme_bg_color"};
+$accent-bg-color: #{"@theme_selected_bg_color"};
+$accent-fg-color: #{"@theme_selected_fg_color"};
 
 window.Bar {
-  background: transparent;
-  color: $fg-color;
-  font-weight: bold;
+    background: transparent;
+    // background: $bg-color;
+    color: $fg-color;
+    font-weight: bold;
 
-  > centerbox {
-    background: $bg-color;
-    border-radius: 10px;
-    margin: 8px;
-  }
+    barContainer {
+        background: $bg-color;
+        border-radius: 10px;
+    }
 
-  button {
-    border-radius: 8px;
-    margin: 2px;
-  }
+    button {
+        padding: 5px 5px;
+        margin: 5px;
+        min-height: 0;
+        border-radius: 8px;
+    }
+
+    clockCont {
+        clock {
+            font-size: 20px;
+        }
+    }
+
+    // button:hover {
+    //     background-color: white;
+    // }
 }
