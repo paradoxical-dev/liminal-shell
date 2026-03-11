@@ -1,3 +1,6 @@
 {
-  "test": 35
+  "bar": {
+    "height": 35,
+    "fontSize": 15
+  }
 }

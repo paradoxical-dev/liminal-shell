@@ -1,3 +1,7 @@
 export interface BarConfig {
-  test: number
+  height: number
+  fontSize: number
+}
+export interface AppConfig {
+  bar: BarConfig
 }

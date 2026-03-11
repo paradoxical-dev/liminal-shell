@@ -1,4 +1,6 @@
-import { createPoll } from "ags/time";
+import { createPoll } from "ags/time"
+import { Accessor } from "gnim";
+import { conf } from "../../config";
 
 export default function Clock() {
   const time = createPoll("", 1000, () => {
@@ -8,5 +10,9 @@ export default function Clock() {
     return `${h}:${m}`
   })
   
-  return <label cssName="clock" label={time} />
+  return <label 
+           cssName="clock" 
+           label={time} 
+           css={conf(c => `font-size: ${c.bar.fontSize}px;`)}
+         />
 }
