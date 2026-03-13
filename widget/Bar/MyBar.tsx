@@ -1,9 +1,9 @@
 import app from "ags/gtk4/app"
 import { Astal, Gtk, Gdk } from "ags/gtk4"
-import { Accessor } from "gnim"
 import { conf } from "../../config"
 import MyButton from "./MyButton"
 import Clock from "./Clock"
+import Workspaces from "./Workspaces"
 
 export default function MyBar(gdkmonitor: Gdk.Monitor) {
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
@@ -28,7 +28,7 @@ export default function MyBar(gdkmonitor: Gdk.Monitor) {
       >
         <box $type="start" cssName="clockCont"><Clock /></box>
         <MyButton $type="center"/>
-        <box $type="end" />
+        <Workspaces $type="end"/>
       </centerbox>
     </window>
   )

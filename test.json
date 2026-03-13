@@ -1,6 +1,7 @@
 {
   "bar": {
     "height": 35,
-    "fontSize": 15
+    "fontSize": 15,
+    "minWorkspaces": 5
   }
 }
