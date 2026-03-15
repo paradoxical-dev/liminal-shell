@@ -2,6 +2,25 @@
   "bar": {
     "height": 35,
     "fontSize": 15,
-    "minWorkspaces": 5
+    "workspaces": {
+      "minWorkspaces": 5,
+      "style": "full",
+      "labels": {
+        "1": "一",
+        "2": "二",
+        "3": "三",
+        "4": "四",
+        "5": "五",
+        "6": "六",
+        "7": "七",
+        "8": "八",
+        "9": "九",
+        "10": "十"
+      }
+    },
+    "indicators": {
+      "iconStyle": "system",
+      "include": ["wifi", "battery", "audio"]
+    }
   }
 }

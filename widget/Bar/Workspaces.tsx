@@ -7,7 +7,9 @@ export default function Workspaces() {
   const hyprland = Hyprland.get_default()
   const focused = createBinding(hyprland, "focusedWorkspace").as((ws) => ws.id)
   const contHeight = conf(c => c.bar.height - 8) // 4px top/btm margin
-  const minWorkspaces = conf(c => c.bar.minWorkspaces)
+  const minWorkspaces = conf(c => c.bar.workspaces.minWorkspaces)
+  const wsStyle = conf(c => c.bar.workspaces.style)
+  const labels = conf(c => c.bar.workspaces.labels)()
   
   const wsIds = createBinding(hyprland, "workspaces").as((wsList) => {
     const active = wsList.filter((ws) => ws.id).map((ws) => ws.id)
@@ -47,7 +49,8 @@ export default function Workspaces() {
             }} 
           >
             <label 
-              label={id.toString()} 
+              /* label={id.toString()}  */
+              label={labels[id]}
               halign={Gtk.Align.CENTER} 
               valign={Gtk.Align.CENTER} 
               hexpand={true}
