@@ -6,27 +6,32 @@ import { conf } from "../../config";
 export default function Workspaces() {
   const hyprland = Hyprland.get_default()
   const focused = createBinding(hyprland, "focusedWorkspace").as((ws) => ws.id)
-  const contHeight = conf(c => c.bar.height - 8) // 4px top/btm margin
+  const contHeight = conf(c => c.bar.height - 8)() // 4px top/btm margin
   const minWorkspaces = conf(c => c.bar.minWorkspaces)
   
   const wsIds = createBinding(hyprland, "workspaces").as((wsList) => {
     const active = wsList.filter((ws) => ws.id).map((ws) => ws.id)
     const min = minWorkspaces()
-    const max = Math.max(active.length, min)
-    return Array.from({ length: max }, (_, i) => i + 1)
+    let real = Array.from({ length: min }, (_, i) => i + 1)
+    for (const id of active) {
+      if (id > min) {
+        real.push(id)
+      }
+    }
+    return real.toSorted((a, b) => a - b)
   })
   
   return (
     <box class="workspaces" 
-      spacing={2} 
       heightRequest={contHeight}
       valign={Gtk.Align.CENTER}
+      vexpand={false}
     >
       <For each={wsIds}>
         {(id: number) => (
           <button
             class={focused.as((f) => f === id ? "workspace focused" : "workspace unfocus", )}
-            widthRequest={focused.as((f) => (f === id ? 50 : 40))}
+            widthRequest={focused.as((f) => (f === id ? 50 : 10))}
             heightRequest={contHeight}
             halign={Gtk.Align.FILL}
             valign={Gtk.Align.CENTER}

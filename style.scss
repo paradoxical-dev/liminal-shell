@@ -1,13 +1,13 @@
 // https://gitlab.gnome.org/GNOME/gtk/-/blob/gtk-3-24/gtk/theme/Adwaita/_colors-public.scss
 $fg-color: #{"@theme_fg_color"};
 $bg-color: #{"@theme_bg_color"};
-$base-color: #{"mix(@theme_bg_color, grey, 0.25)"};
+$base-bg: #{"mix(@theme_bg_color, grey, 0.25)"};
+$hover-bg: #{"mix(@theme_bg_color, grey, 0.5)"};
 $accent-bg-color: #{"@theme_selected_bg_color"};
 $accent-fg-color: #{"@theme_selected_fg_color"};
 
 window.Bar {
     background: transparent;
-    // background: $bg-color;
     color: $fg-color;
     font-weight: bold;
 
@@ -21,22 +21,26 @@ window.Bar {
         margin: 5px;
         min-height: 0;
         border-radius: 8px;
-        // background-color: $accent-bg-color;
+        background-color: $base-bg;
     }
 
     .workspaces {
-        background-color: $base-color;
+        background-color: $base-bg;
         border-radius: 20px;
     }
 
     .workspace {
         border-radius: 20px;
-        background-color: $base-color;
+        background-color: $base-bg;
     }
 
     .workspace.focused {
         background-color: $accent-bg-color;
         color: $accent-fg-color
+    }
+
+    .workspace.unfocus:hover {
+        background-color: $hover-bg;
     }
 
     // button:hover {
