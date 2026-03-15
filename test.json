@@ -20,7 +20,10 @@
     },
     "indicators": {
       "iconStyle": "system",
-      "include": ["wifi", "battery", "audio"]
+      "spacing": 10,
+      "include": ["wifi", "battery", "audio"],
+      "wifiIcons": ["󰤮", "󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+      "wiredIcons": ["󰈂", "󰈁"]
     }
   }
 }
