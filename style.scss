@@ -17,9 +17,8 @@ window.Bar {
     }
 
     button {
-        padding: 5px 5px;
-        margin: 5px;
         min-height: 0;
+        min-width: 0;
         border-radius: 8px;
         background-color: $base-bg;
     }
@@ -30,6 +29,8 @@ window.Bar {
     }
 
     .workspace {
+        padding: 5px 5px;
+        margin: 0px;
         border-radius: 20px;
         background-color: $base-bg;
     }
@@ -42,8 +43,4 @@ window.Bar {
     .workspace.unfocus:hover {
         background-color: $hover-bg;
     }
-
-    // button:hover {
-    //     background-color: white;
-    // }
 }

@@ -6,7 +6,7 @@ import { conf } from "../../config";
 export default function Workspaces() {
   const hyprland = Hyprland.get_default()
   const focused = createBinding(hyprland, "focusedWorkspace").as((ws) => ws.id)
-  const contHeight = conf(c => c.bar.height - 8)() // 4px top/btm margin
+  const contHeight = conf(c => c.bar.height - 8) // 4px top/btm margin
   const minWorkspaces = conf(c => c.bar.minWorkspaces)
   
   const wsIds = createBinding(hyprland, "workspaces").as((wsList) => {
@@ -23,7 +23,7 @@ export default function Workspaces() {
   
   return (
     <box class="workspaces" 
-      heightRequest={contHeight}
+      heightRequest={contHeight()}
       valign={Gtk.Align.CENTER}
       vexpand={false}
     >
@@ -31,8 +31,8 @@ export default function Workspaces() {
         {(id: number) => (
           <button
             class={focused.as((f) => f === id ? "workspace focused" : "workspace unfocus", )}
-            widthRequest={focused.as((f) => (f === id ? 50 : 10))}
-            heightRequest={contHeight}
+            widthRequest={focused.as((f) => (f === id ? 50 : 30))}
+            heightRequest={contHeight()}
             halign={Gtk.Align.FILL}
             valign={Gtk.Align.CENTER}
             hexpand={false}
