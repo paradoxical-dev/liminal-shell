@@ -1,11 +1,11 @@
 import app from "ags/gtk4/app"
 import { Astal, Gtk, Gdk } from "ags/gtk4"
-import { conf } from "../../config"
-import Indicators from "./Indicators"
-import Clock from "./Clock"
-import Workspaces from "./Workspaces"
+import { conf } from "../config"
+import Indicators from "./Bar/Indicators"
+import Clock from "./Bar/Clock"
+import Workspaces from "./Bar/Workspaces"
 
-export default function MyBar(gdkmonitor: Gdk.Monitor) {
+export default function Bar(gdkmonitor: Gdk.Monitor) {
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
   const geo = gdkmonitor.get_geometry()
   return (
