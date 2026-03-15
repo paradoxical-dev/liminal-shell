@@ -1,7 +1,7 @@
 import app from "ags/gtk4/app"
 import { Astal, Gtk, Gdk } from "ags/gtk4"
 import { conf } from "../../config"
-import MyButton from "./MyButton"
+import Indicators from "./Indicators"
 import Clock from "./Clock"
 import Workspaces from "./Workspaces"
 
@@ -27,8 +27,8 @@ export default function MyBar(gdkmonitor: Gdk.Monitor) {
         hexpand={false}
       >
         <box $type="start" cssName="clockCont"><Clock /></box>
-        <MyButton $type="center"/>
-        <Workspaces $type="end"/>
+        <Workspaces $type="center"/>
+        <Indicators $type="end"/>
       </centerbox>
     </window>
   )
