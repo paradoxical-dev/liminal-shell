@@ -7,7 +7,11 @@ import Workspaces from "./bar/Workspaces"
 
 export default function Bar(gdkmonitor: Gdk.Monitor) {
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
-  const geo = gdkmonitor.get_geometry()
+  const localConf = conf(c => c.bar)
+  const barHeight = localConf().height
+  const borderRadius = localConf().borderRadius
+  const barPadding = localConf().padding
+  const barSpacing = localConf().spacing
   return (
     <window 
       visible 
@@ -19,17 +23,18 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
       application={app}
       margin-top={5}
     >
-      <centerbox 
+      <box
         cssName="barContainer"
-        widthRequest={Math.round(geo.width / 2.5)}
-        heightRequest={conf(c => c.bar.height)}
+        heightRequest={barHeight}
         halign={Gtk.Align.CENTER}
         hexpand={false}
+        spacing={barSpacing}
+        css={`border-radius: ${borderRadius}; padding: ${barPadding[0]} ${barPadding[1]};}`}
       >
-        <box $type="start" cssName="clockCont"><Clock /></box>
-        <Workspaces $type="center"/>
-        <Indicators $type="end"/>
-      </centerbox>
+        <Clock />
+        <Workspaces />
+        <Indicators />
+      </box>
     </window>
   )
 }

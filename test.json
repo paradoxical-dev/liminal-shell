@@ -1,7 +1,10 @@
 {
   "bar": {
-    "height": 35,
-    "fontSize": 15,
+    "height": 40,
+    "fontSize": 16,
+    "spacing": 25,
+    "borderRadius": "20px",
+    "padding": ["5px", "20px"],
     "workspaces": {
       "minWorkspaces": 5,
       "spacing": 5,

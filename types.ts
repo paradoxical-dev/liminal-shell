@@ -1,6 +1,9 @@
 export interface BarConfig {
   height: number
   fontSize: number
+  spacing: number
+  borderRadius: string
+  padding: [string, string]
   workspaces: WorkspaceConfig
   indicators: IndicatorConfig
 }

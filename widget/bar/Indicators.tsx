@@ -3,6 +3,7 @@ import BatteryIcon from "./indicators/BatteryIcon";
 import AudioIcon from "./indicators/AudioIcon";
 import { For } from "gnim";
 import { conf } from "../../config";
+import { Indicator } from "../../types";
 
 export default function Indicators() {
   const localConf = conf(c => c.bar.indicators)
@@ -11,7 +12,8 @@ export default function Indicators() {
   const sectionMap = {
     battery: () => <BatteryIcon />,
     audio: () => <AudioIcon />,
-    network: () => <NetworkIcon />
+    network: () => <NetworkIcon />,
+    bluetooth: () => <box/> // TODO: make bt module
   }
 
   return (
