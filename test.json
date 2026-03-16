@@ -29,7 +29,8 @@
       "wiredIcons": ["󰈂", "󰈁"],
       "batWarningLimit": 10,
       "batIcons": ["󱃍", "󰁻", "󰁽", "󰁿", "󰂁", "󰁹", "󱐋"],
-      "upsIcon": "󱐥"
+      "upsIcon": "󱐥",
+      "audioIcons": ["󰝟", "󰕿", "󰖀", "󰕾", "󱄠"]
     }
   }
 }

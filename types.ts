@@ -22,6 +22,7 @@ export interface IndicatorConfig {
   batWarningLimit: number
   batIcons: [string, string, string, string, string, string, string]
   upsIcon: string
+  audioIcons: [string, string, string, string, string]
 }
 
 export interface AppConfig {
