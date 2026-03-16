@@ -7,6 +7,7 @@ export default function AudioIcon() {
   const audio = wp.get_audio().get_default_speaker()
   const localConf = conf(c => c.bar.indicators)
   const iconStyle = localConf().iconStyle
+  const iconSize = iconStyle === "system" ? localConf().pixelSize : localConf().fontSize
   
   function nerdIcon(a: AstalWp.Endpoint) {
     const nerdIcons = localConf().audioIcons
@@ -31,14 +32,14 @@ export default function AudioIcon() {
       }
     })
     return (
-      <label label={audioIcon} />
+      <label label={audioIcon} css={`font-size: ${iconSize}px;`} />
     )
   }
   
   if (iconStyle === "system") {
     const audioIcon = createBinding(audio, "volumeIcon")
     return (
-      <image iconName={audioIcon} pixelSize={16} />
+      <image iconName={audioIcon} pixelSize={iconSize} />
     )
   } else if (iconStyle === "nerd") {
     return nerdIcon(audio)

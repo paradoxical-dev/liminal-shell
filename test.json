@@ -20,9 +20,9 @@
       }
     },
     "indicators": {
-      "iconStyle": "system",
+      "iconStyle": "nerd",
       "pixelSize": 16,
-      "fontSize": 16,
+      "fontSize": 20,
       "spacing": 10,
       "include": ["wifi", "battery", "audio"],
       "wifiIcons": ["󰤮", "󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],

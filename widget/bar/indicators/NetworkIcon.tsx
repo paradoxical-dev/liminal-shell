@@ -6,13 +6,14 @@ export default function NetworkIcon() {
   const con = AstalNetwork.get_default()
   const wifi = con.get_wifi()
   const wired = con.get_wired()
-  const localConfig = conf(c => c.bar.indicators)
-  const iconStyle = localConfig().iconStyle
+  const localConf = conf(c => c.bar.indicators)
+  const iconStyle = localConf().iconStyle
+  const iconSize = iconStyle === "system" ? localConf().pixelSize : localConf().fontSize
   
   if (!wifi && !wired) {
     return iconStyle === "system"
-      ? (<image iconName="network-offline-symbolic" pixelSize={16} />)
-      : (<label label={localConfig().wifiIcons[0]} />)
+      ? (<image iconName="network-offline-symbolic" pixelSize={iconSize} />)
+      : (<label label={localConf().wifiIcons[0]} css={`font-size: ${iconSize}px;`} />)
   }
   
   function systemIcon(wifi: AstalNetwork.Wifi | null, wired: AstalNetwork.Wired | null) {
@@ -23,14 +24,14 @@ export default function NetworkIcon() {
       netIcon = createBinding(wired, "iconName")
     }
     return (
-      <image iconName={netIcon} pixelSize={16} />
+      <image iconName={netIcon} pixelSize={iconSize} />
     )
   }
   
   function nerdIcon(wifi: AstalNetwork.Wifi | null, wired: AstalNetwork.Wired | null) {
     let netIcon
     if (wifi) {
-      const nerdIcons = localConfig().wifiIcons
+      const nerdIcons = localConf().wifiIcons
       netIcon = createBinding(wifi, "strength").as((s) => {
         if (s === 0) {
           return nerdIcons[0]
@@ -47,7 +48,7 @@ export default function NetworkIcon() {
         }
       })
     } else if (wired) {
-      const nerdIcons = localConfig().wiredIcons
+      const nerdIcons = localConf().wiredIcons
       netIcon = createBinding(wired, "internet").as((i) => {
         switch (i) {
           case AstalNetwork.Internet.CONNECTED:
@@ -60,7 +61,7 @@ export default function NetworkIcon() {
       })
     }
     return (
-      <label label={netIcon} />
+      <label label={netIcon} css={`font-size: ${iconSize}px;`} />
     )
   }
   

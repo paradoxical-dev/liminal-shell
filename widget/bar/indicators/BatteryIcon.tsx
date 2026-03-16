@@ -7,11 +7,12 @@ export default function BatteryIcon() {
   const batType = bat.deviceType
   const localConf = conf(c => c.bar.indicators)
   const iconStyle = localConf().iconStyle
+  const iconSize = iconStyle === "system" ? localConf().pixelSize : localConf().fontSize
   
   function systemIcon(b: AstalBattery.Device) {
     const batIcon = createBinding(b, "iconName")
     return (
-      <image iconName={batIcon} pixelSize={16} />
+      <image iconName={batIcon} pixelSize={iconSize} />
     )
   }
   
@@ -50,12 +51,12 @@ export default function BatteryIcon() {
         })
 
         return (
-          <label label={batIcon} />
+          <label label={batIcon} css={`font-size: ${iconSize}px;`}/>
         )
       case AstalBattery.Type.UPS:
         batIcon = localConf().upsIcon
         return (
-          <label label={batIcon} />
+          <label label={batIcon} css={`font-size: ${iconSize}px;`}/>
         )
       default:
         return ""
