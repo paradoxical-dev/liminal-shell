@@ -12,10 +12,15 @@ export interface WorkspaceConfig {
 export type Indicator = "battery" | "audio" | "network" | "bluetooth"
 export interface IndicatorConfig {
   iconStyle: "system" | "nerd"
+  pixelSize: number
+  fontSize: number
   spacing: number
   include: Indicator[]
   wifiIcons: [string, string, string, string, string, string]
   wiredIcons: [string, string]
+  batWarningLimit: number
+  batIcons: [string, string, string, string, string, string, string]
+  upsIcon: string
 }
 
 export interface AppConfig {

@@ -19,11 +19,16 @@
       }
     },
     "indicators": {
-      "iconStyle": "system",
+      "iconStyle": "nerd",
+      "pixelSize": 16,
+      "fontSize": 16,
       "spacing": 10,
       "include": ["wifi", "battery", "audio"],
       "wifiIcons": ["󰤮", "󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
-      "wiredIcons": ["󰈂", "󰈁"]
+      "wiredIcons": ["󰈂", "󰈁"],
+      "batWarningLimit": 10,
+      "batIcons": ["󱃍", "󰁻", "󰁽", "󰁿", "󰂁", "󰁹", "󱐋"],
+      "upsIcon": "󱐥"
     }
   }
 }
