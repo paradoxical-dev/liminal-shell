@@ -20,11 +20,11 @@
       }
     },
     "indicators": {
-      "iconStyle": "nerd",
+      "iconStyle": "system",
       "pixelSize": 16,
       "fontSize": 20,
-      "spacing": 10,
-      "include": ["wifi", "battery", "audio"],
+      "spacing": 20,
+      "include": ["network", "battery", "audio"],
       "wifiIcons": ["󰤮", "󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
       "wiredIcons": ["󰈂", "󰈁"],
       "batWarningLimit": 10,

@@ -69,5 +69,7 @@ export default function NetworkIcon() {
     return systemIcon(wifi, wired)
   } else if (iconStyle === "nerd") {
     return nerdIcon(wifi, wired)
+  } else {
+    return <box/>
   }
 }

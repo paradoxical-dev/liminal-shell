@@ -43,6 +43,8 @@ export default function AudioIcon() {
     )
   } else if (iconStyle === "nerd") {
     return nerdIcon(audio)
+  } else {
+    return <box/>
   }
 }
 

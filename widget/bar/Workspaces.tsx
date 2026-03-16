@@ -52,7 +52,6 @@ export default function Workspaces() {
             }} 
           >
             <label 
-              /* label={id.toString()}  */
               label={labels[id]}
               halign={Gtk.Align.CENTER} 
               valign={Gtk.Align.CENTER} 

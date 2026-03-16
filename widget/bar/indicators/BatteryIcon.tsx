@@ -59,7 +59,7 @@ export default function BatteryIcon() {
           <label label={batIcon} css={`font-size: ${iconSize}px;`}/>
         )
       default:
-        return ""
+        return <box/>
     }
   }
 
@@ -67,6 +67,8 @@ export default function BatteryIcon() {
     return systemIcon(bat)
   } else if (iconStyle === "nerd") {
     return nerdIcon(bat, batType)
+  } else {
+    return <box/>
   }
 }
 
