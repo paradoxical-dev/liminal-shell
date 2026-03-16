@@ -1,6 +1,7 @@
 import NetworkIcon from "./indicators/NetworkIcon";
 import BatteryIcon from "./indicators/BatteryIcon";
 import AudioIcon from "./indicators/AudioIcon";
+import BluetoothIcon from "./indicators/BluetoothIcon";
 import { For } from "gnim";
 import { conf } from "../../config";
 import { Indicator } from "../../types";
@@ -13,7 +14,7 @@ export default function Indicators() {
     battery: () => <BatteryIcon />,
     audio: () => <AudioIcon />,
     network: () => <NetworkIcon />,
-    bluetooth: () => <box/> // TODO: make bt module
+    bluetooth: () => <BluetoothIcon />
   }
 
   return (

@@ -26,6 +26,7 @@ export interface IndicatorConfig {
   batIcons: [string, string, string, string, string, string, string]
   upsIcon: string
   audioIcons: [string, string, string, string, string]
+  btIcons: [string, string, string]
 }
 
 export interface AppConfig {

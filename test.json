@@ -33,7 +33,8 @@
       "batWarningLimit": 10,
       "batIcons": ["󱃍", "󰁻", "󰁽", "󰁿", "󰂁", "󰁹", "󱐋"],
       "upsIcon": "󱐥",
-      "audioIcons": ["󰝟", "󰕿", "󰖀", "󰕾", "󱄠"]
+      "audioIcons": ["󰝟", "󰕿", "󰖀", "󰕾", "󱄠"],
+      "btIcons": ["󰂲", "󰂯", "󰂱"]
     }
   }
 }
