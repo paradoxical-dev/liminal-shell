@@ -4,6 +4,7 @@
     "fontSize": 15,
     "workspaces": {
       "minWorkspaces": 5,
+      "spacing": 5,
       "style": "full",
       "labels": {
         "1": "一",
@@ -19,7 +20,7 @@
       }
     },
     "indicators": {
-      "iconStyle": "nerd",
+      "iconStyle": "system",
       "pixelSize": 16,
       "fontSize": 16,
       "spacing": 10,

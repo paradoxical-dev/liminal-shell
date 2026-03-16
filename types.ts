@@ -6,6 +6,7 @@ export interface BarConfig {
 }
 export interface WorkspaceConfig {
   minWorkspaces: number
+  spacing: number
   style: "full" | "pill"
   labels: Record<1|2|3|4|5|6|7|8|9|10, string>
 }

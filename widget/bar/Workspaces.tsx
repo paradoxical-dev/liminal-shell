@@ -7,13 +7,15 @@ export default function Workspaces() {
   const hyprland = Hyprland.get_default()
   const focused = createBinding(hyprland, "focusedWorkspace").as((ws) => ws.id)
   const contHeight = conf(c => c.bar.height - 8) // 4px top/btm margin
-  const minWorkspaces = conf(c => c.bar.workspaces.minWorkspaces)
-  const wsStyle = conf(c => c.bar.workspaces.style)
-  const labels = conf(c => c.bar.workspaces.labels)()
+  const localConf = conf(c => c.bar.workspaces)
+  const minWorkspaces = localConf().minWorkspaces
+  const wsStyle = localConf().style
+  const labels = localConf().labels
+  const spacing = localConf().spacing
   
   const wsIds = createBinding(hyprland, "workspaces").as((wsList) => {
     const active = wsList.filter((ws) => ws.id).map((ws) => ws.id)
-    const min = minWorkspaces()
+    const min = minWorkspaces
     let real = Array.from({ length: min }, (_, i) => i + 1)
     for (const id of active) {
       if (id > min) {
@@ -28,6 +30,7 @@ export default function Workspaces() {
       heightRequest={contHeight()}
       valign={Gtk.Align.CENTER}
       vexpand={false}
+      spacing={spacing}
     >
       <For each={wsIds}>
         {(id: number) => (
