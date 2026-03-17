@@ -4,6 +4,8 @@ import { Gtk } from "ags/gtk4";
 import { conf } from "../../config";
 
 export default function Clock() {
+  const localConf = conf(c => c.bar)
+  const fontSize = localConf().fontSize
   const time = createPoll("", 1000, () => {
     const now = new Date()
     const h = now.getHours().toString().padStart(2, "0")
@@ -20,7 +22,7 @@ export default function Clock() {
       <label
         cssName="clock"
         label={time}
-        css={conf(c => `font-size: ${c.bar.fontSize}px;`)}
+        css={`font-size: ${fontSize}px`}
       />
     </box>
   )
