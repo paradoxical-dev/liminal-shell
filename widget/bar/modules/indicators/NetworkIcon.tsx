@@ -1,6 +1,6 @@
 import AstalNetwork from "gi://AstalNetwork?version=0.1";
 import { createBinding } from "gnim";
-import { conf } from "../../../config";
+import { conf } from "../../../../config";
 
 export default function NetworkIcon() {
   const con = AstalNetwork.get_default()

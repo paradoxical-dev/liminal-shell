@@ -1,6 +1,6 @@
 import AstalBattery from "gi://AstalBattery?version=0.1";
 import { createBinding, createComputed } from "gnim";
-import { conf } from "../../../config";
+import { conf } from "../../../../config";
 
 export default function BatteryIcon() {
   const bat = AstalBattery.get_default()

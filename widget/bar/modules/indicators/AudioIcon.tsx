@@ -1,6 +1,6 @@
 import AstalWp from "gi://AstalWp?version=0.1";
 import { createBinding, createComputed } from "gnim";
-import { conf } from "../../../config";
+import { conf } from "../../../../config";
 
 export default function AudioIcon() {
   const wp = AstalWp.get_default()

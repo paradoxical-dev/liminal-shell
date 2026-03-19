@@ -1,7 +1,7 @@
 import { Gtk } from "ags/gtk4";
 import { createBinding, For } from "gnim";
 import Hyprland from "gi://AstalHyprland"
-import { conf } from "../../config";
+import { conf } from "../../../config";
 
 export default function Workspaces() {
   const hyprland = Hyprland.get_default()

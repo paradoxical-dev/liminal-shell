@@ -1,6 +1,6 @@
 import AstalBluetooth from "gi://AstalBluetooth?version=0.1";
 import { createBinding, createComputed } from "gnim";
-import { conf } from "../../../config";
+import { conf } from "../../../../config";
 
 export default function BluetoothIcon() {
   const bt = AstalBluetooth.get_default()

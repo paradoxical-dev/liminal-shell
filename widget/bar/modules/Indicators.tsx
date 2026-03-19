@@ -3,8 +3,8 @@ import BatteryIcon from "./indicators/BatteryIcon";
 import AudioIcon from "./indicators/AudioIcon";
 import BluetoothIcon from "./indicators/BluetoothIcon";
 import { For } from "gnim";
-import { conf } from "../../config";
-import { Indicator } from "../../types";
+import { conf } from "../../../config";
+import { Indicator } from "../../../types";
 
 export default function Indicators() {
   const localConf = conf(c => c.bar.indicators)

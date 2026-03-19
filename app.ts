@@ -3,7 +3,7 @@ import style from "./style.scss"
 import Bar from "./widget/Bar"
 import { createRoot } from "gnim"
 import { monitorFile, readFile } from "ags/file"
-import { conf, setConf } from "./config"
+import { setConf } from "./config"
 
 app.start({
   css: style,

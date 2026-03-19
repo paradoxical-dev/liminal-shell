@@ -1,7 +1,7 @@
 import { createPoll } from "ags/time"
 import { Accessor } from "gnim";
 import { Gtk } from "ags/gtk4";
-import { conf } from "../../config";
+import { conf } from "../../../config";
 
 export default function Clock() {
   const localConf = conf(c => c.bar)
@@ -22,7 +22,7 @@ export default function Clock() {
       <label
         cssName="clock"
         label={time}
-        css={`font-size: ${fontSize}px`}
+        css={`font-size: ${fontSize}px;`}
       />
     </box>
   )
